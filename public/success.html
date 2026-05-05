@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VigilEye | Control Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <style>
+        :root {
+            --primary: #00ffcc;
+            --secondary: #009999;
+            --bg-dark: #0a0a0a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 5% 5%, rgba(0, 255, 204, 0.05) 0%, transparent 30%),
+                url('assets/black-aesthetic-mountains-4k-9k.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.7);
+            backdrop-filter: blur(15px);
+            padding: 20px 40px;
+            border-bottom: 1px solid var(--glass-border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .navbar-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 16px;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .navbar-links a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 42px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 50px;
+            font-size: 18px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            padding: 40px;
+            border-radius: 24px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card i {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 15px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background-color: var(--primary);
+            color: #121212;
+            padding: 12px 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 700;
+            border-radius: 10px;
+            transition: 0.3s;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            transform: scale(1.02);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--glass-border);
+            color: #fff;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--glass-border);
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <div class="logo">VigilEye</div>
+        <div class="navbar-links">
+            <a href="/">Home</a>
+            <a href="https://github.com/shakthinathan" target="_blank">Docs</a>
+            <a href="/login.html">Logout</a>
+        </div>
+    </div>
+    
+    <div class="container">
+        <h1>Welcome Back</h1>
+        <p class="subtitle">Secure your environment with AI-powered vision</p>
+        
+        <div class="grid">
+            <div class="card">
+                <i class='bx bxs-low-vision'></i>
+                <h3>Drowsiness Alert</h3>
+                <p>Detect eye fatigue and yawning in real-time to prevent accidents.</p>
+                <button class="btn" onclick="startDrowsiness()">Launch Detector</button>
+            </div>
+
+            <div class="card">
+                <i class='bx bxs-face'></i>
+                <h3>Face Detection</h3>
+                <p>Identity verification and facial tracking using advanced neural networks.</p>
+                <button class="btn" onclick="startFaceDetection()">Start Tracking</button>
+            </div>
+
+            <div class="card">
+                <i class='bx bxs-video-recording'></i>
+                <h3>Detection Logs</h3>
+                <p>Review and analyze previous detection sessions and security alerts.</p>
+                <button class="btn btn-secondary" onclick="viewExisting()">View History</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+       function startDrowsiness() {
+    fetch('/api/start-drowsiness') 
+        .then(response => response.text())
+        .then(data => alert(data))
+        .catch(error => alert('Error: ' + error));
+}
+
+function startFaceDetection() {
+    fetch('/api/start-face-detection') 
+        .then(response => response.text())
+        .then(data => alert(data))
+        .catch(error => alert('Error: ' + error));
+}
+
+function viewExisting() {
+    fetch('/api/view-existing') 
+        .then(response => response.text())
+        .then(data => alert(data))
+        .catch(error => alert('Error: ' + error));
+}
+
+    </script>
+</body>
+</html>
